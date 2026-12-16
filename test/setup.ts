@@ -12,3 +12,10 @@ import { GlobalRegistrator } from '@happy-dom/global-registrator'
  * from what it says in a browser.
  */
 GlobalRegistrator.register()
+
+/* A blip is not an outage (protocol 2.183.0): the page asks again quietly and says down only after 10 s. These tests
+   are about what the page shows once its server IS down, so here it is down at the first failure; the quiet retries
+   are the protocol's own to test. */
+/* Imported here, after the DOM above is registered: a static import is hoisted above it. */
+const { standingRules } = await import('kehikot-module-protocol/client')
+standingRules({ retries: [], downAfterMs: 0 })
